@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Runs install.sh against a throwaway HOME.
 set -euo pipefail
-HERE="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 T="$(mktemp -d)"
 trap 'rm -rf "$T"' EXIT
 
-run () { env -u CLAUDE_CONFIG_DIR -u CODEX_HOME -u XDG_CONFIG_HOME HOME="$T" "$HERE/install.sh" "$@"; }
+run () { env -u CLAUDE_CONFIG_DIR -u CODEX_HOME -u XDG_CONFIG_HOME HOME="$T" "$ROOT/install.sh" "$@"; }
 fail () { echo "FAIL: $*" >&2; exit 1; }
 
 mkdir -p "$T/.claude/rules/engineering.bak.1" "$T/.codex" "$T/.config/opencode"
@@ -19,7 +19,7 @@ run claude codex opencode antigravity >/dev/null
 
 [ "$(ls "$T/.claude/rules")" = engineering ] || fail "backup left inside claude rules/"
 [ -f "$T/.claude/rules-backup/engineering.bak.1/old.md" ] || fail "stray backup lost"
-diff -r "$HERE/rules/engineering" "$T/.claude/rules/engineering" || fail "claude copy differs"
+diff -r -x .DS_Store "$ROOT/rules" "$T/.claude/rules/engineering" || fail "claude copy differs"
 
 [ "$(cat "$T/.codex/AGENTS.md")" = "$first" ] || fail "second install changed AGENTS.md"
 grep -qx "keep me" "$T/.codex/AGENTS.md" || fail "user content lost"

@@ -3,7 +3,7 @@
 # Usage: ./install.sh [claude] [codex] [opencode] [antigravity]   (no argument: every detected agent)
 set -euo pipefail
 
-SRC="$(cd "$(dirname "$0")" && pwd)/rules/engineering"
+SRC="$(cd "$(dirname "$0")" && pwd)/rules"
 NAME="software-engineering-rules"
 STAMP="$(date +%Y%m%d%H%M%S)"
 AGENTS="claude codex opencode antigravity"

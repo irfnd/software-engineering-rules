@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 SRC="${SRC:-$HOME/agent-rules-books}"
-OUT="$(cd "$(dirname "$0")" && pwd)/rules/engineering"
+OUT="$(cd "$(dirname "$0")/.." && pwd)/rules"
 COMMIT=$(git -C "$SRC" rev-parse --short HEAD)
 
 CODE='"**/*.{ts,tsx,js,jsx,mjs,cjs,vue,svelte,astro,py,go,rs,java,kt,kts,scala,php,rb,cs,fs,swift,dart,c,h,cc,cpp,hpp,m,ex,exs,erl,clj,lua,sh}"'
