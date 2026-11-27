@@ -89,4 +89,7 @@ Sumber tunggal ada di `rules/engineering/`; format tiap agent diturunkan saat in
 
 ## Lisensi
 
-Isi rule berasal dari agent-rules-books, MIT License, (c) 2026 Maciej Ciemborowicz. Lihat `LICENSE-agent-rules-books`.
+MIT License untuk keduanya:
+
+- **Isi rule dari buku** (`01-*` dan `10-*` sampai `50-*`, kecuali frontmatter `paths`): agent-rules-books, (c) 2026 Maciej Ciemborowicz. Lihat `LICENSE-agent-rules-books`.
+- **Tambahan di repo ini** (script, `00-index.md`, `02-personal-conventions.md`, frontmatter `paths`, dan dokumentasi): (c) 2026 Irfandi Iqbal Abimanyu. Lihat `LICENSE`.
